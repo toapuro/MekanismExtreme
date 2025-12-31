@@ -1,4 +1,4 @@
-package dev.toapuro.examplemod.config;
+package dev.toapuro.mekanismextreme.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 

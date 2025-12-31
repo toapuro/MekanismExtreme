@@ -8,17 +8,18 @@ plugins {
     eclipse
     idea
     `maven-publish`
+    kotlin("jvm") version "2.1.+"
     id("net.minecraftforge.gradle") version "[6.0,6.2)"
     id("org.parchmentmc.librarian.forgegradle") version "1.+"
     id("org.spongepowered.mixin") version "0.7.+"
 }
 
 object ModConfig {
-    const val mod_id = "examplemod"
-    const val mod_name = "Example Mod"
+    const val mod_id = "mekanismextreme"
+    const val mod_name = "Mekanism Extreme"
     const val mod_license = "MIT"
     const val mod_version = "0.1.0"
-    const val mod_group_id = "dev.toapuro.examplemod"
+    const val mod_group_id = "dev.toapuro.mekanismextreme"
     const val mod_authors = "toapuro"
     const val mod_description = ""
 }
@@ -102,6 +103,12 @@ repositories {
 //        }
 //    }
 
+    maven {
+        name = "Kotlin for Forge"
+        url = uri("https://thedarkcolour.github.io/KotlinForForge/")
+        content { includeGroup("thedarkcolour") }
+    }
+
     exclusiveContent {
         forRepository {
             maven {
@@ -135,6 +142,11 @@ dependencies {
     runtimeOnly(fg.deobf(deps.jeiIntegration))
 
     // Mod Dependencies
+    implementation(fg.deobf(deps.mekanism))
+    implementation(deps.kotlinforforge)
+    implementation(fg.deobf(deps.empoweredCore))
+
+    runtimeOnly(fg.deobf("acurse.maven:mekanism-upgrades-reborn-1171619:6877376"))
 }
 
 tasks.test {
@@ -209,3 +221,4 @@ tasks.register("setupServer") {
         }
     }
 }
+
